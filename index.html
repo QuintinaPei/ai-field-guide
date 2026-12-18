@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 图解手册 · 用大白话看懂 AI 热词</title>
+<meta name="description" content="用生活比喻、图解和案例读懂 Agent、Harness、Skill、MCP、RAG 等 12 个 AI 概念。">
+<link rel="icon" href="book.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#concepts">跳到概念图鉴</a>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="book.svg" alt="" width="43" height="43">AI 图解手册</a>
+<nav aria-label="主要导航"><a href="#home" class="on">首页</a><a href="#concepts">概念图鉴</a><a href="#cases">实战案例</a><a href="#quiz">随堂小测</a></nav>
+<a class="github" target="_blank" rel="noopener" href="https://github.com/QuintinaPei/ai-field-guide"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-.99-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.19 3.2.91.1-.71.39-1.19.71-1.46-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v2.99c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub <span>↗</span></a>
+</div></header>
+<main>
+<section id="home"><div class="wrap hero">
+<div class="intro">
+<div class="eyebrow"><i>✦</i> 写给所有人的 AI 入门指南</div>
+<h1>用大白话，<br>看懂 <em>AI 热词<svg viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffdb54" d="M3 13Q93-3 239 5L234 16Q94 10 0 22Z"/></svg></em></h1>
+<p>Agent、Harness、Skill 到底是什么？<br>用生活中的比喻和真实场景，拆解 AI 的工作原理。</p>
+<div class="actions"><a href="#concepts" class="button primary">开始探索 <span>↓</span></a>
+<button id="random" class="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>随机学一个</button></div>
+</div>
+<img class="art" src="workshop.svg" width="620" height="435" alt="机器人 Agent 参考技能手册 Skill，在 Harness 提供的工作环境里操作电脑。">
+</div></section>
+<section id="concepts" class="wrap block">
+<div class="row"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" transform="rotate(12 17 7)"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>概念图鉴 <small id="count" aria-live="polite">12</small></h2>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="搜索概念" placeholder="搜索概念或关键词…" id="query"><kbd>/</kbd></label></div>
+<div id="filters" class="tabs" aria-label="筛选概念"></div>
+<div id="grid"></div>
+<noscript>请启用 JavaScript 阅读互动图鉴。</noscript>
+</section>
+<section id="cases" class="wrap block">
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M8 6V3h8v3M2 12h20m-10 0v3"/></svg>实战案例</h2>
+<div class="tabs" id="scenarios"></div><article id="story"></article>
+</section>
+<section id="quiz" class="wrap block">
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l6-1L22 7l-5-5L4 15Zm1-6 5 5M14 5l5 5"/></svg>随堂小测</h2>
+<article id="test" aria-live="polite"></article>
+</section>
+</main>
+<footer><div class="wrap row"><a href="#home" class="brand"><img src="book.svg" width="33" alt="">AI 图解手册</a><a href="#home">回到顶部 ↑</a></div></footer>
+<dialog aria-labelledby="term"><form method="dialog"><button aria-label="关闭" class="close">×</button></form><div id="detail"></div></dialog>
+</body></html>
