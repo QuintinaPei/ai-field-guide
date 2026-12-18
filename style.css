@@ -53,3 +53,79 @@ body:has(dialog[open]){overflow:hidden}dialog{width:min(92%,620px);max-height:87
 @media(max-width:560px){#grid,ol{grid-template-columns:1fr}.sketch{width:30%;top:8%}.card strong{font-size:29px;margin-top:8px}.card{padding:21px}.intro p{font-size:14px}.button{font-size:14px;gap:7px}.cn{font-size:16px}.source{font-size:13px}#detail .button{padding:0 9px;flex-shrink:0}h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 .summary{text-wrap:balance}.original{display:inline-block;margin-top:18px}.art{user-select:none}
+
+/* Interactive relationship map */
+.map-intro,.walk-top,#walk-actions,#track,.frame-label,.flow{display:flex;align-items:center}
+.map-intro{flex-wrap:wrap;gap:4px 18px;margin:20px 0}
+.map-intro h3{margin:0;font-size:21px}
+.map-intro span,figcaption{font-size:14px;color:#53647a}
+.walkthrough{border:1px solid #ced9e8;border-radius:22px;display:grid;grid-template-columns:55fr 45fr;background:white;overflow:hidden}
+figure{margin:0;background-color:#f6faff;background-image:radial-gradient(#c9dbef .85px,transparent .95px);background-size:16px 16px;border-right:1px solid #d9e3f0;padding:32px clamp(18px,2vw,34px) 20px;display:flex;flex-direction:column;justify-content:center}
+.diagram{position:relative;display:grid;grid-template-columns:1fr 17% 1fr;grid-template-rows:55px 124px 90px 124px;padding:0 4%;isolation:isolate}
+.frame{position:absolute;inset:0 0 auto;border:2px dashed #81b39e;height:200px;border-radius:18px;background:#effaf3d9;z-index:-1}
+.frame.lit{border-color:#117855;background:#ddf7e9;box-shadow:0 0 0 4px #11785517}
+.frame-label{grid-area:1/1/2/4;justify-self:center;gap:6px;color:var(--tone);font-size:15px;border-radius:10px;padding:0 9px}
+.frame-label b{margin-right:8px;font-size:18px}.frame-label.lit{background:#117855;color:white}
+.diagram .sketch{position:static;width:64px;display:block;margin:auto}
+.frame-label .sketch{width:30px}.frame-label.lit .sketch{color:#117855}
+.node{align-self:stretch;display:flex;flex-direction:column;justify-content:center;border:1.5px solid var(--edge);background:white;border-radius:16px;color:#3d5066;font-size:14px;position:relative;line-height:1.45;transition:background .2s}
+.node b{font-size:21px;display:block;color:var(--tone)}
+.node .sketch{margin:0 auto 3px;width:54px}
+.node.lit{border-color:var(--tone);box-shadow:0 0 0 2px var(--tone),0 5px 0 var(--edge);background:var(--bg)}
+.node.lit:after{content:'';position:absolute;top:11px;right:12px;width:9px;height:9px;background:var(--tone);border-radius:50%}
+.diagram button:hover b{text-decoration:underline;text-underline-offset:3px}
+.skill{grid-area:2/1}.agent{grid-area:2/3}.tool{grid-area:4/1}.mcp{grid-area:4/3}
+.flow{font-size:13px;color:#516881;font-weight:550;justify-content:center;gap:5px;line-height:1.2}
+.flow svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5;overflow:visible;width:78%;height:14px}
+.flow.lit{color:var(--blue);font-weight:750}.flow.lit svg{stroke-width:4}
+.across,.both{flex-direction:column}.across{grid-area:2/2;padding-bottom:20px}.both{grid-area:4/2}.both svg{height:28px}
+.down{grid-area:3/3}.down svg{width:32px;height:79%}
+figcaption{text-align:center;margin-top:23px}
+.walk-panel{padding:clamp(22px,2.7vw,38px);display:flex;flex-direction:column;scroll-margin:12px 0}
+.walk-top{justify-content:space-between;color:var(--blue);font-size:15px;gap:8px}
+#track{gap:4px}#track i{width:clamp(12px,1.35vw,22px);height:5px;border-radius:6px;background:#dee6f0}#track .filled{background:var(--blue)}
+#explain h3{margin:21px 0 10px;outline:none}
+.response{margin:19px 0 25px;border-radius:12px;background:#fff7d8;padding:14px 18px}
+.response b{color:#8b510a;font-size:14px;display:block;margin-bottom:3px}
+.response p{color:var(--ink);line-height:1.65}
+#walk-actions{margin-top:auto;justify-content:flex-end;gap:12px}
+#walk-actions .button{font-size:15px;height:45px;padding:0 18px}
+.back{margin-right:auto;font-size:14px;color:#425875}
+@media(max-width:1000px){
+ nav{gap:23px;margin:0}.walkthrough{grid-template-columns:1fr 1fr}
+ #walk-actions{gap:8px}#walk-actions .button{padding:0 11px}
+ .diagram{grid-template-columns:1fr 20% 1fr}.flow{font-size:12px}
+ .node{font-size:13px}
+}
+@media(max-width:860px){
+ nav{gap:16px}.walkthrough{grid-template-columns:1fr}
+ figure{border-right:0;border-bottom:1px solid var(--line);padding:18px}
+ .diagram{grid-template-rows:43px 91px 64px 91px;padding:0 3%;grid-template-columns:1fr 19% 1fr}
+ .node .sketch{width:37px;margin-bottom:0}.node b{font-size:18px}
+ .frame{height:149px}.frame-label b{font-size:16px}.frame-label{font-size:13px}.frame-label .sketch{width:26px}
+ figcaption{font-size:13px;margin-top:14px}
+ #explain h3{margin-top:11px}.response{margin:14px 0 18px}
+ .walk-panel{padding:20px}
+}
+@media(max-width:480px){
+ nav{gap:0;padding:0}nav a{font-size:clamp(12px,3.5vw,15px)}
+ .map-intro{margin:12px 0}.map-intro h3{font-size:18px}.map-intro span{font-size:13px}
+ figure{padding:12px}.diagram{grid-template-columns:1fr 20% 1fr;grid-template-rows:38px 80px 55px 80px}
+ .frame{height:130px}.node{font-size:12px;border-radius:12px}.node .sketch{width:31px}.node b{font-size:17px}
+ .node.lit:after{width:6px;height:6px;top:8px;right:8px}
+ .flow{font-size:11px;gap:2px}.down svg{width:24px}.across{padding-bottom:14px}
+ figcaption{font-size:12px;margin-top:12px}
+ .walk-panel{padding:16px}.walk-top{font-size:14px}
+ #explain h3{font-size:19px;margin:8px 0}#explain p{font-size:14px;line-height:1.65}
+ .response{padding:9px 12px;margin:10px 0 14px}#walk-actions .button{font-size:14px;height:42px;padding:0 12px}
+}
+@media(max-width:365px){
+ .node{font-size:11px}#walk-actions .button{font-size:13px;padding:0 7px}.back{font-size:12px}
+}
+
+.walkthrough{scroll-margin:10px 0}
+@media(min-width:861px) and (max-height:780px){
+ #map{padding-top:24px}.map-intro{margin:10px 0 15px}
+ figure{padding-block:20px 16px}.diagram{grid-template-rows:47px 111px 78px 111px}
+ .frame{height:177px}figcaption{margin-top:17px}.walk-panel{padding:24px 28px}
+}

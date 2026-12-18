@@ -5,6 +5,7 @@
 用比喻、具体案例和随堂小测介绍智能体以及 AI 应用中的 12 个常用概念。涵盖 Agent、Harness、Skill、LLM、Prompt、Tool、MCP、Context、Memory、RAG、Workflow 和 Evals。
 
 - 在「概念图鉴」按分类查找，或按 `/` 聚焦搜索框。概念卡内附延伸阅读，按 Esc 关闭。
+- [概念关系图](https://quintinapei.github.io/ai-field-guide/#map) 用一次模拟催单演示 Agent、Harness、Skill、MCP 和 Tool 的分工。可以选择是否提交，对照两种结局。
 - 「实战案例」包含三个模拟场景和一篇工程实录。模拟场景中的订单、政策与数据仅用于演示。
 - 「随堂小测」提供五道选择题和即时解析。答题结果只保留在当前页面中。
 

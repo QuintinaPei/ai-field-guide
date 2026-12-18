@@ -156,3 +156,44 @@ function nav(){
  }
 }
 window.addEventListener('scroll',nav,{passive:true});nav();
+
+// An illustrative trace. All order data and both outcomes stay in the page.
+const walkthrough=[
+ {name:'接到问题',roles:[0],headline:'先弄清包裹卡在哪儿',body:'Agent 像接待你的客服。它从问题里提取订单号 A102，准备先查发货状态。还没出库就问仓库，已经发货就追踪物流。',label:'顾客的目标',note:'想知道包裹进度，还没要求催单。'},
+ {name:'查阅手册',roles:[2,0],path:'across',headline:'找出适用的处理步骤',body:'Agent 打开“物流延误”Skill，像客服翻开操作手册。里面写着查询顺序、什么时候可以建议催单，以及回复时要交代哪些信息。',label:'示例店铺规则',note:'已发货且物流超过 48 小时未更新，可以询问顾客是否需要催单。'},
+ {name:'查询订单',roles:[1,6,5],path:'down both',headline:'用订单号换回运单号',body:'Harness 像客服工作台，先核对账号能否查看 A102。MCP 像双方约好的问答格式。工作台用它发出请求，服务器调用查订单工具，再按约定传回结果。',label:'订单工具返回',note:'A102 已发货，运单号为 SF8102。'},
+ {name:'追踪物流',roles:[0,6,5],path:'down both',headline:'用上一步的结果接着查',body:'Agent 看到“已发货”，便选用物流工具。工作台通过同一套 MCP 协议传入 SF8102。工具查到最后一条记录，Agent 对照手册发现已超过 48 小时。',label:'物流工具返回',note:'周二 09:00 到达分拨中心。现在是周四 13:00，已过 52 小时，暂无预计送达时间。'},
+ {name:'等待确认',roles:[0,1],headline:'查进度和发催单要分开',body:'Agent 可以建议催单。Harness 在执行前检查顾客是否授权，没收到确认就暂停。现在由你来扮演顾客。',label:'客服询问',note:'包裹在分拨中心已经 52 小时没有更新，暂时无法确定送达时间。要帮您提交催单吗？'},
+ {name:'提交成功',roles:[1,6,5,0],path:'down both',headline:'收到回执，再向顾客报结果',body:'顾客同意后，Harness 放行这次请求。工作台通过 MCP 调用催单工具，取回工单号。Agent 据此回复顾客，送达时间仍然未知。',label:'客服回复',note:'已为订单 A102 提交催单，工单号 CS-208。您可以用这个编号查询处理进度。'},
+ {name:'仅查询',roles:[1,0],headline:'尊重选择，停在查询这一步',body:'顾客没有授权提交，Harness 不放行写入请求。Agent 用刚才查到的物流记录回复，催单工具没有被调用。',label:'客服回复',note:'好的，这次只查询进度。包裹最后一次更新是周二 09:00 到达分拨中心，没有新建催单。'}
+];
+const roles={0:'决定下一步',1:'管权限、记进度',2:'提供操作手册',5:'执行查询和催单',6:'约定怎样连接'};
+const mapButtons=document.querySelectorAll('.diagram button');
+for(const button of mapButtons){
+ const k=+button.dataset.term;
+ button.style.cssText=tint(k);
+ button.innerHTML=sketch(k)+'<span><b>'+terms[k][0]+'</b> '+roles[k]+'</span>';
+}
+function walk(index,focus=false){
+ const scene=walkthrough[index],last=index>=5,position=Math.min(index,5);
+ $('#phase').textContent=num(position)+' / 06　'+scene.name;
+ $('#track').innerHTML=Array.from({length:6},(_,i)=>'<i class="'+(i<=position?'filled':'')+'"></i>').join('');
+ for(const b of mapButtons)b.classList.toggle('lit',scene.roles.includes(+b.dataset.term));
+ $('.frame').classList.toggle('lit',scene.roles.includes(1));
+ for(const edge of document.querySelectorAll('.flow'))edge.classList.toggle('lit',!!scene.path?.split(' ').some(c=>edge.classList.contains(c)));
+ $('#explain').innerHTML=`<h3 tabindex="-1">${scene.headline}</h3><p>${scene.body}</p><div class="response"><b>${scene.label}</b><p>${scene.note}</p></div>`;
+ const action=(to,label,primary=false)=>`<button data-step="${to}" class="button${primary?' primary':''}">${label}</button>`;
+ $('#walk-actions').innerHTML=index===4?'<button data-step="3" class="back">← 上一步</button>'+action(6,'只查进度')+action(5,'确认催单',true):
+ last?action(4,'换个选择')+action(0,'重新体验 ↺',true):
+ (index?action(index-1,'上一步'):'')+action(index+1,index?'下一步 →':'开始演示 →',true);
+ if(focus){
+   $('#explain h3').focus({preventScroll:true});
+   const map=$('.walkthrough');
+   const panel=map.offsetHeight+24<=innerHeight-$('header').offsetHeight?map:$('.walk-panel');
+   if(panel.getBoundingClientRect().bottom>innerHeight||panel.getBoundingClientRect().top<$('header').offsetHeight)panel.scrollIntoView({block:'nearest'});
+ }
+}
+$('#walk-actions').onclick=e=>{
+ const b=e.target.closest('button');if(b)walk(Number(b.dataset.step),true);
+};
+walk(0);
